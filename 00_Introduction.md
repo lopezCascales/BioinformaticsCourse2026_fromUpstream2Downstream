@@ -62,7 +62,7 @@ results <- purrr::map(samples, analyze_sample)
 - Official docs: <https://purrr.tidyverse.org>
 - `map()` cheatsheet: <https://r4ds.had.co.nz/iteration.html>
 
-## 6. Your Action Item 🚀
+## 6. Your Action Item 
 
 > Rewrite one `for` loop with `map()`. It will change how you code in R forever.
 
