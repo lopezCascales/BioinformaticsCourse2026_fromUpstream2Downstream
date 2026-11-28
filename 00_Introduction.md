@@ -1,4 +1,4 @@
-# 00 · Bioinformatics — Basic Tips
+# 00 · Bioinformatics: Basic Tips
 
 *Maria Teresa Lopez Cascales*
 
