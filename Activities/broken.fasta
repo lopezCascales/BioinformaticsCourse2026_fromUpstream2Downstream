@@ -1,0 +1,9 @@
+>seq1 normal
+ATGCGCGTAT
+GCGCAT
+
+>seq2 minusculas y N
+atgcNNNNgc
+>seq3 vacia
+>seq4 solo GC
+GGGCCC

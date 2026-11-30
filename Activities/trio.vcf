@@ -1,0 +1,42 @@
+##fileformat=VCFv4.2
+##source=SYNTHETIC teaching data - variants and annotations are invented, not real patients
+##reference=GRCh38
+##contig=<ID=chr1,length=248956422>
+##contig=<ID=chr2,length=242193529>
+##contig=<ID=chr3,length=198295559>
+##contig=<ID=chr7,length=159345973>
+##contig=<ID=chr11,length=135086622>
+##contig=<ID=chr13,length=114364328>
+##contig=<ID=chr17,length=83257441>
+##contig=<ID=chrX,length=156040895>
+##FILTER=<ID=PASS,Description="All filters passed">
+##FILTER=<ID=LowQual,Description="Low quality">
+##INFO=<ID=GENE,Number=1,Type=String,Description="Gene symbol">
+##INFO=<ID=CSQ,Number=1,Type=String,Description="Most severe consequence (VEP term)">
+##INFO=<ID=HGVSc,Number=1,Type=String,Description="HGVS coding (MANE Select)">
+##INFO=<ID=AF_GNOMAD,Number=1,Type=Float,Description="gnomAD allele frequency (-1 = absent)">
+##INFO=<ID=CLNSIG,Number=1,Type=String,Description="ClinVar significance">
+##INFO=<ID=REVEL,Number=1,Type=Float,Description="REVEL missense score (-1 = not applicable)">
+##INFO=<ID=LOEUF,Number=1,Type=Float,Description="gnomAD LoF observed/expected upper bound">
+##INFO=<ID=MOI,Number=1,Type=String,Description="Mode of inheritance of the gene (AD/AR/XL)">
+##FORMAT=<ID=GT,Number=1,Type=String,Description="Genotype">
+##FORMAT=<ID=AD,Number=R,Type=Integer,Description="Allelic depths">
+##FORMAT=<ID=DP,Number=1,Type=Integer,Description="Read depth">
+##FORMAT=<ID=GQ,Number=1,Type=Integer,Description="Genotype quality">
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO	FORMAT	PROBAND	MOTHER	FATHER
+chr1	1014143	.	C	T	900	PASS	GENE=ISG15;CSQ=synonymous_variant;HGVSc=c.294C>T;AF_GNOMAD=0.35;CLNSIG=Benign;REVEL=-1;LOEUF=1.6;MOI=AR	GT:AD:DP:GQ	0/1:20,18:38:99	0/1:15,17:32:99	0/0:30,0:30:90
+chr1	2235890	.	G	A	45	PASS	GENE=SKI;CSQ=missense_variant;HGVSc=c.100G>A;AF_GNOMAD=-1;CLNSIG=.;REVEL=0.88;LOEUF=0.3;MOI=AD	GT:AD:DP:GQ	0/1:2,2:4:8	0/0:20,0:20:60	0/0:22,0:22:66
+chr1	6100000	.	T	C	300	PASS	GENE=CHD5;CSQ=missense_variant;HGVSc=c.1200T>C;AF_GNOMAD=-1;CLNSIG=.;REVEL=0.75;LOEUF=0.4;MOI=AD	GT:AD:DP:GQ	0/1:28,3:31:20	0/0:25,0:25:75	0/0:27,0:27:81
+chr2	165990000	.	C	T	850	PASS	GENE=SCN1A;CSQ=missense_variant;HGVSc=c.2836C>T;AF_GNOMAD=-1;CLNSIG=.;REVEL=0.93;LOEUF=0.15;MOI=AD	GT:AD:DP:GQ	0/1:22,20:42:99	0/0:35,0:35:99	0/0:31,0:31:93
+chr2	166000500	.	A	G	600	PASS	GENE=SCN1A;CSQ=missense_variant;HGVSc=c.1500A>G;AF_GNOMAD=0.0030;CLNSIG=Likely_benign;REVEL=0.20;LOEUF=0.15;MOI=AD	GT:AD:DP:GQ	0/1:19,21:40:99	0/1:18,16:34:99	0/0:30,0:30:90
+chr3	12600000	.	A	C,G	400	PASS	GENE=RAF1;CSQ=missense_variant;HGVSc=c.700A>C;AF_GNOMAD=0.0001;CLNSIG=.;REVEL=0.40;LOEUF=0.5;MOI=AD	GT:AD:DP:GQ	1/2:2,15,14:31:60	0/1:12,10,0:22:80	0/2:13,0,11:24:70
+chr3	12700000	.	G	A	700	PASS	GENE=RAF1;CSQ=missense_variant;HGVSc=c.900G>A;AF_GNOMAD=-1;CLNSIG=.;REVEL=0.82;LOEUF=0.5;MOI=AD	GT:AD:DP:GQ	0/1:20,19:39:99	0/0:24,0:24:72	0/0:3,0:3:9
+chr7	117559590	.	AC	A	800	PASS	GENE=CFTR;CSQ=frameshift_variant;HGVSc=c.3659del;AF_GNOMAD=0.00002;CLNSIG=Pathogenic;REVEL=-1;LOEUF=0.9;MOI=AR	GT:AD:DP:GQ	0/1:18,17:35:99	0/1:20,18:38:99	0/0:33,0:33:99
+chr7	117587800	.	G	A	750	PASS	GENE=CFTR;CSQ=missense_variant;HGVSc=c.3200G>A;AF_GNOMAD=0.0001;CLNSIG=.;REVEL=0.81;LOEUF=0.9;MOI=AR	GT:AD:DP:GQ	0/1:21,20:41:99	0/0:30,0:30:90	0/1:17,19:36:99
+chr7	117600000	.	C	T	500	PASS	GENE=CFTR;CSQ=intron_variant;HGVSc=c.3500+200C>T;AF_GNOMAD=0.012;CLNSIG=.;REVEL=-1;LOEUF=0.9;MOI=AR	GT:AD:DP:GQ	0/1:16,18:34:99	0/1:15,15:30:99	0/0:28,0:28:84
+chr11	5227000	.	C	A	200	LowQual	GENE=HBB;CSQ=stop_gained;HGVSc=c.118C>A;AF_GNOMAD=-1;CLNSIG=.;REVEL=-1;LOEUF=1.2;MOI=AR	GT:AD:DP:GQ	0/1:9,3:12:15	0/0:20,0:20:60	0/0:20,0:20:60
+chr13	20189500	.	G	A	950	PASS	GENE=GJB2;CSQ=stop_gained;HGVSc=c.71G>A;AF_GNOMAD=0.0004;CLNSIG=Pathogenic;REVEL=-1;LOEUF=1.1;MOI=AR	GT:AD:DP:GQ	1/1:0,40:40:99	0/1:18,19:37:99	0/1:16,17:33:99
+chr17	7675000	.	G	T	650	PASS	GENE=TP53;CSQ=stop_gained;HGVSc=c.700G>T;AF_GNOMAD=-1;CLNSIG=.;REVEL=-1;LOEUF=0.35;MOI=AD	GT:AD:DP:GQ	0/1:20,18:38:99	0/1:17,16:33:99	0/0:30,0:30:90
+chr17	7700000	.	C	T	400	PASS	GENE=OR1A1;CSQ=stop_gained;HGVSc=c.300C>T;AF_GNOMAD=0.002;CLNSIG=.;REVEL=-1;LOEUF=1.8;MOI=AR	GT:AD:DP:GQ	0/1:15,14:29:99	0/0:25,0:25:75	0/1:13,12:25:99
+chrX	31200000	.	C	T	700	PASS	GENE=DMD;CSQ=splice_donor_variant;HGVSc=c.6438+1G>A;AF_GNOMAD=-1;CLNSIG=.;REVEL=-1;LOEUF=0.4;MOI=XL	GT:AD:DP:GQ	1:0,30:30:99	0/1:16,14:30:99	0:25,0:25:75
+chrX	40000000	.	A	G	500	PASS	GENE=ATP6AP2;CSQ=missense_variant;HGVSc=c.400A>G;AF_GNOMAD=0.08;CLNSIG=Benign;REVEL=0.10;LOEUF=0.6;MOI=XL	GT:AD:DP:GQ	1:0,28:28:99	0/1:14,13:27:99	1:0,26:26:78

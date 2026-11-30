@@ -1,0 +1,43 @@
+# Snakemake workflow: per-sample panel coverage + a cohort summary.
+# Dry run : snakemake -n
+# Run     : snakemake --cores 2 --use-conda        (or --software-deployment-method conda in v8+)
+# DAG     : snakemake --dag | dot -Tpng > dag.png
+
+configfile: "config.yaml"
+
+SAMPLES = config["samples"]
+
+rule all:
+    input:
+        "results/cohort_summary.tsv"
+
+rule coverage:
+    input:
+        depth="data/{sample}.depth.tsv",
+        bed=config["panel_bed"],
+    output:
+        targets="results/{sample}.targets.tsv",
+        gaps="results/{sample}.gaps.bed",
+        prov="results/{sample}.provenance.json",
+    params:
+        min_depth=config["min_depth"],
+        merge=config["merge_distance"],
+    log:
+        "logs/coverage/{sample}.log",
+    conda:
+        "environment.yml"
+    shell:
+        "python panel_coverage.py --depth {input.depth} --targets {input.bed} "
+        "--min-depth {params.min_depth} --merge-distance {params.merge} "
+        "--out results/{wildcards.sample} 2> {log}"
+
+rule cohort_summary:
+    input:
+        expand("results/{sample}.targets.tsv", sample=SAMPLES),
+    output:
+        "results/cohort_summary.tsv",
+    run:
+        import pandas as pd
+        dfs = [pd.read_csv(f, sep="\t").assign(sample=s) for f, s in zip(input, SAMPLES)]
+        col = [c for c in dfs[0].columns if c.startswith("pct_ge_")][0]
+        pd.concat(dfs).pivot(index="name", columns="sample", values=col).to_csv(output[0], sep="\t")

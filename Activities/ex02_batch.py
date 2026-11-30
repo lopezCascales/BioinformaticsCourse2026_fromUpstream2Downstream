@@ -90,7 +90,10 @@ try:
     adata = ad.AnnData(Y.T.copy(), obs=pd.DataFrame(
         {"batch": batch.astype(str), "condition": cond.astype(str)},
         index=[f"s{i}" for i in range(12)]))
-    sc.pp.combat(adata, key="batch", covariates=["condition"])
+    try:
+        sc.pp.combat(adata, batch="batch", covariates=["condition"])   # scanpy >= 1.12
+    except TypeError:
+        sc.pp.combat(adata, key="batch", covariates=["condition"])     # older scanpy
     Pk, _ = pcs(np.asarray(adata.X).T)
     print(f"scanpy ComBat:    silhouette by batch = {silhouette_score(Pk[:, :3], batch):.2f}")
 except ImportError:
