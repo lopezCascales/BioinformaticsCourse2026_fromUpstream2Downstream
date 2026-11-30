@@ -2,6 +2,15 @@
 # Run: Rscript ex01_normalization.R
 # Goal: understand what CPM, RPKM, TPM and DESeq2 do under the hood.
 
+# En RNA-seq, los conteos crudos no se pueden comparar directamente por tres problemas:
+
+# Profundidad: una muestra con 20 M de lecturas tiene más conteos que una con 5 M aunque la expresión sea igual.
+# Longitud del gen: un gen largo captura más lecturas que uno corto con la misma expresión.
+# Composición: si unos pocos genes se disparan en una muestra, "roban" lecturas al resto,
+#               y los demás genes parecen bajar aunque no cambien.
+
+# El script simula datos con los tres problemas, implementa a mano los métodos de normalización y mide cuál corrige cada problema.
+
 set.seed(1)
 
 # ---------------------------------------------------------------
@@ -12,14 +21,29 @@ n_genes <- 1000
 gene_len_kb <- runif(n_genes, 0.5, 10)                  # length in kb
 true_expr <- rlnorm(n_genes, meanlog = 3, sdlog = 1)    # "true" level
 
+# runif(n, 0.5, 10) da una longitud aleatoria uniforme entre 0.5 y 10 kb para cada gen.
+# rlnorm() genera la expresión "real" de cada gen con una distribución log-normal: 
+# la mayoría de genes tienen expresión baja o media y unos pocos muy alta, como en datos reales. 
+# meanlog y sdlog son la media y la sd en escala log.
+
+# Esta función imita a la secuenciación:
 simulate_sample <- function(depth, expr) {
   p <- expr * gene_len_kb            # long genes capture more reads
   as.vector(rmultinom(1, depth, p / sum(p)))
 }
 
+# p <- expr * gene_len_kb: la probabilidad de que una lectura caiga en un gen es proporcional a expresión × longitud (problema 2).
+# p / sum(p) convierte eso en probabilidades que suman 1.
+# rmultinom(1, depth, prob) reparte depth lecturas entre los 1000 genes según esas probabilidades. 
+# Es como lanzar 5 millones de bolas a 1000 cajas de distinto tamaño.
+# as.vector() convierte la matriz de 1 columna que devuelve rmultinom en un vector normal.
+
 depths <- c(A1 = 5e6, A2 = 10e6, B1 = 5e6, B2 = 20e6)
 expr_B <- true_expr
 expr_B[1:5] <- expr_B[1:5] * 200      # composition: 5 huge genes in B
+# Cada muestra tiene una profundidad distinta (problema 1). 5e6 es 5 000 000.
+# En el grupo B, los genes 1–5 se multiplican ×200 (problema 3). 
+# Resultado: en B2 esos 5 genes acaparan el 35 % de todas las lecturas.
 
 counts <- cbind(
   A1 = simulate_sample(depths["A1"], true_expr),
@@ -30,8 +54,14 @@ counts <- cbind(
 rownames(counts) <- paste0("g", 1:n_genes)
 # Genes 6..1000 do NOT change between A and B.
 
+# cbind() pega los cuatro vectores como columnas y forma una matriz de 1000 × 4. 
+# Lo importante es que los genes 6–1000 no cambian entre A y B. 
+# Cualquier diferencia que aparezca en ellos es un artefacto técnico.
+
+# Así lo ves en los datos: el gen g6 tiene 25 600 conteos en A1 pero 16 582 en B1, con la misma profundidad (5 M). 
+# Bajó solo porque los genes 1–5 le quitaron lecturas.
 # ---------------------------------------------------------------
-# 2. Methods
+# 2. Methods of Normalization
 # ---------------------------------------------------------------
 cpm <- function(x) t(t(x) / colSums(x)) * 1e6
 
