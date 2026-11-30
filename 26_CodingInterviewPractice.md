@@ -24,7 +24,7 @@
 
 **Before the day:** a laptop with Python 3 + pandas and R ready, the standard-library docs offline, and a blank project folder. Practise with a 40-minute timer and talk out loud, even alone.
 
-## 2. Six practice problems
+## 2. Twelve practice problems
 
 Solutions with tests: `exercises/26_coding/pN_*.py` and `pN_*.R`. **Try each with a timer before opening the solution.**
 
@@ -54,6 +54,30 @@ Find samples missing on either side, duplicated IDs, index mismatches, and decla
 ### P6 · Depth from reads with a difference array (≈ 25 min)
 Given read intervals, compute per-base depth, mean depth, % ≥ 10× and the longest zero-coverage stretch.
 *Key idea:* `diff[start] += 1; diff[end] −= 1; depth = cumsum(diff)`, which is O(reads + L) instead of O(reads × read length). The script times both.
+
+### P7 · Genomic position → HGVS `c.` → protein consequence (≈ 40 min, the hardest)
+Given a transcript (exons, strand, CDS start/end) and an SNV, return the `c.` notation (exonic `c.123`, intronic `c.123+5` / `c.124-2`, UTR `c.-15` / `c.*30`), the consequence (synonymous, missense, nonsense, start/stop lost, splice donor/acceptor ±1/2, intron, UTR) and `p.(Trp24Ter)`.
+*Traps:* minus strand (complement the bases, walk the exons in reverse), there is **no c.0** (c.-1 is followed by c.1), REF must match the genome, and an intronic position is numbered from the **nearest** exon.
+*Key idea:* build the list of exonic genomic positions in transcript order; then c. = index − index(ATG) + 1.
+
+### P8 · Mendelian errors per trio (≈ 30 min)
+For each trio, count genotypes incompatible with inheritance (skip no-calls) and flag trios with an error rate far above background (sample swap / non-paternity).
+*Traps:* male chrX (the son's X comes only from the mother); no-calls are not errors; true de novo variants also look like errors (~1–2 per exome).
+
+### P9 · SAM FLAG decoding and reads per exon (≈ 30 min)
+Without libraries: decode FLAG bits, drop unmapped/secondary/supplementary/duplicate/QC-fail reads and MAPQ < 20, compute reference blocks from the CIGAR (skip `N` introns), and count reads per exon.
+*Key idea:* `flag & 3844` (same as `samtools view -F 3844`). Ask whether to count reads or fragments.
+
+### P10 · Merge single-sample VCFs and test segregation (≈ 35 min)
+Build a genotype matrix from per-sample VCFs and find variants carried by all affected and no unaffected relatives (dominant model).
+*Trap:* a site **absent** from a sample's VCF is not automatically `0/0`: it may be uncovered. That's exactly why gVCFs and joint genotyping exist (chapter 23).
+
+### P11 · Summarise many FASTQ files (≈ 30 min)
+Stream gzip FASTQs and report reads, bases, mean length, **N50**, mean Q, % Q30 bases, GC %; detect truncated files.
+*Key idea:* N50 = the length L such that reads ≥ L contain half of all **bases**. Never load whole files.
+
+### P12 · Primer pair, amplicon and SNPs under primers (≈ 35 min)
+Find a primer pair on a reference with ≤ 1 mismatch (the reverse primer binds as its reverse complement), report the amplicon in 1-based coordinates, and flag known SNPs under the primers, especially within 5 bp of the 3′ end (allele dropout → missed heterozygous variant in Sanger confirmation).
 
 ## 3. Questions you may get afterwards
 
