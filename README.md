@@ -32,7 +32,15 @@ Each chapter is a Markdown file with the explanation, a **Tools & alternatives**
 | 23 | Germline variant calling and clinical interpretation (ACMG) | `exercises/23_variants/` | ✅ |
 | 24 | CNVs and structural variants | `exercises/24_cnv/` | ✅ |
 | 25 | Pipelines, reproducibility and software quality | `exercises/25_pipelines/` | ✅ |
-| 26 | Practising the 40-minute coding exercise (12 timed problems P1–P12) | `exercises/26_coding/` | ✅ |
+| 26 | Practising the 40-minute coding exercise (16 timed problems P1–P16) | `exercises/26_coding/` | ✅ |
+| 27 | Diagnostic validation (ISO 15189/17025, GIAB benchmarking, LoD, sample identity, change control) | `exercises/27_validation/` | ✅ |
+| 28 | Relational databases and SQL (schema, joins, in-house AF, indexes, transactions) | `exercises/28_sql/` | ✅ |
+| 29 | Somatic oncology & haematology (VAF/purity, LoD, FFPE, TMB, fusions, IG/TCR clonality) | `exercises/29_somatic/` | ✅ |
+| 30 | Fertility: NIPT (GC correction, z/NCV, fetal fraction, PPV) and PGT-A | `exercises/30_nipt_pgt/` | ✅ |
+| 31 | Clinical microbiology (MinHash species ID, MLST/cgMLST outbreaks, AMR, SARS-CoV-2 QC) | `exercises/31_microbiology/` | ✅ |
+| 32 | Unix cluster: defensive bash, SLURM arrays, job efficiency, sysadmin | `exercises/32_cluster/` | ✅ |
+| 33 | Job ad → chapters map, STAR stories, presentation, coding strategy, last-week plan | — | ✅ |
+| 34 | Interview question bank with model answers (coding, statistics, NGS, clinical/behavioural) | `exercises/34_questions/` + P13–P16 | ✅ |
 
 ## Running the exercises
 
@@ -42,13 +50,13 @@ python ex23_trio_variants.py
 Rscript ex23_trio_variants.R
 ```
 
-Run each script from inside its folder (some write a `data/` subfolder). Chapter 25 has unit tests: `python -m pytest -q test_panel_coverage.py`.
+Run each script from inside its folder (some write a `data/` subfolder). Chapter 25 has unit tests: `python -m pytest -q test_panel_coverage.py`. Chapter 32 has bash scripts: `bash ex32_bash.sh`.
 
 **Python:** numpy, pandas, scipy, scikit-learn, statsmodels, pysam; optional scanpy/anndata, pydeseq2, gseapy, deepTools, umap-learn, hdbscan.
 **R:** base R + data.table, cluster (CRAN); optional Bioconductor packages as noted in each script.
 
 ## Suggested order before the UZ Brussel interview (8 Dec)
 
-23 → 24 → 06 → 09 → 26 (timed) → 25 → 22 → 04 → 05, then 12 → 13/14 → 02 → 07/08 → 20 → 16/17 → the rest.
+**33 and 34 first**, then 27 → 23 → 24 → 29 → 30 → 32 → 25 → 28 → 31 → 26 (timed) → 06 → 09 → 22 → 04 → 05, then 12 → 13/14 → 02 → 07/08 → 20 → 16/17 → the rest.
 
 Some R scripts read data written by their Python twin (06, 26/P11): run the `.py` first.
