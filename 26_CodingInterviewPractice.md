@@ -24,7 +24,7 @@
 
 **Before the day:** a laptop with Python 3 + pandas and R ready, the standard-library docs offline, and a blank project folder. Practise with a 40-minute timer and talk out loud, even alone.
 
-## 2. Twelve practice problems
+## 2. Sixteen practice problems
 
 Solutions with tests: `exercises/26_coding/pN_*.py` and `pN_*.R`. **Try each with a timer before opening the solution.**
 
@@ -78,6 +78,21 @@ Stream gzip FASTQs and report reads, bases, mean length, **N50**, mean Q, % Q30 
 
 ### P12 · Primer pair, amplicon and SNPs under primers (≈ 35 min)
 Find a primer pair on a reference with ≤ 1 mismatch (the reverse primer binds as its reverse complement), report the amplicon in 1-based coordinates, and flag known SNPs under the primers, especially within 5 bp of the 3′ end (allele dropout → missed heterozygous variant in Sanger confirmation).
+
+### P13 · Count CRISPR guides in screen reads, in four levels (≈ 40 min)
+`p13_crispr_guides.py/.R` — FASTQ parsing → naive search (state the cost) → anchor on promoter/scaffold flanks +
+dict lookup → 1-mismatch rescue with the pigeonhole principle (index both halves of each spacer). Modelled on a
+published bioinformatics-engineer exam (chapter 34).
+
+### P14 · IUPAC motif search on both strands with overlapping hits (≈ 20 min)
+`p14_motif_search.py/.R` — regex lookahead, reverse-strand coordinates, palindromic sites, PWM comparison.
+
+### P15 · Global vs local alignment by dynamic programming (≈ 30 min)
+`p15_alignment_dp.py/.R` — Needleman-Wunsch and Smith-Waterman with traceback; complexity and affine gaps.
+
+### P16 · Classic algorithms: k-mer counting, suffix array search, LCS (≈ 30 min)
+`p16_classic_algorithms.py/.R` — hash table vs list (complexity), canonical k-mers, suffix array + binary search,
+LCS dynamic programming.
 
 ## 3. Questions you may get afterwards
 
