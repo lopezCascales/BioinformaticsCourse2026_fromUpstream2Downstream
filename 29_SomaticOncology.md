@@ -1,8 +1,6 @@
 # 29 · Somatic NGS for oncology and haematology
 
-> **Why this chapter:** oncology is one of the focus areas in the ad. BRIGHTcore runs solid and haematological
-> tumour panels, a TSO500 fusion panel, IG/TCR rearrangement (clonality) testing and optical genome mapping
-> for SVs in haematological malignancies. Germline thinking (chapter 23) is not enough: somatic variants are
+> **Why this chapter:** oncology is one of the focus areas in the ad.  somatic variants are
 > **fractions**, not genotypes.
 > **Exercises:** `exercises/29_somatic/ex29_somatic.py` and `.R`.
 
